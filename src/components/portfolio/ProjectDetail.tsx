@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, Download, Github } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import { DashboardViewer } from "@/components/portfolio/DashboardViewer";
 import { ProjectDemo } from "@/components/portfolio/demos/ProjectDemo";
 import { isValidGitHubRepositoryUrl, type ProjectDefinition } from "@/data/projects";
@@ -42,6 +43,7 @@ function DetailSection({
 }
 
 export function ProjectDetail({ project }: { project: ProjectDefinition }) {
+  const [showDemo, setShowDemo] = useState(false);
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-6 pb-20 pt-8 sm:pb-28 sm:pt-12">
@@ -107,7 +109,17 @@ export function ProjectDetail({ project }: { project: ProjectDefinition }) {
         <DashboardViewer key={project.slug} project={project} />
       )}
 
-        <ProjectDemo key={`demo-${project.slug}`} slug={project.slug} />
+      {/* Launch Demo button */}
+      <div className="mt-8">
+        <Button variant="outline" onClick={() => setShowDemo(!showDemo)}>
+          {showDemo ? "Hide Demo" : "Launch Demo"}
+        </Button>
+      </div>
+
+      {/* Demo section – collapsed by default */}
+      {showDemo && <ProjectDemo key={`demo-${project.slug}`} slug={project.slug} />}
+
+
 
         {project.dashboardDownload && (
           <div className="border-b border-border py-8">

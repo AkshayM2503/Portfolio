@@ -19,7 +19,10 @@ export function Projects() {
       }
       subtitle="Selected work across forecasting, motorsport analytics, synthetic data, machine learning, and health technology."
     >
-      <Stagger className="grid gap-x-8 md:grid-cols-2" stagger={0.08}>
+      <Stagger
+        className="grid gap-x-8 md:grid-cols-2"
+        stagger={0.08}
+      >
         {projects.map((project, index) => (
           <motion.article
             key={project.slug}
@@ -32,22 +35,48 @@ export function Projects() {
             {project.slug !== "smart-medicine-dispensing-atm" &&
               project.dashboardImages &&
               project.dashboardImages.length > 0 && (
-                <img
-                  src={project.dashboardImages[0].src}
-                  alt={project.dashboardImages[0].alt ?? `${project.title} preview`}
-                  className="w-full h-48 object-contain rounded-md mb-4"
-                />
+                <div
+                  className={`mb-4 w-full overflow-hidden rounded-lg border border-border bg-surface ${
+                    project.slug === "weather-forecast-accuracy-analytics" ||
+                    project.slug === "formula-1-analytics-driver-prediction"
+                      ? "flex aspect-[4/3] items-center justify-center"
+                      : "flex items-center justify-center"
+                  }`}
+                >
+                  <img
+                    src={project.dashboardImages[0].src}
+                    alt={
+                      project.dashboardImages[0].alt ??
+                      `${project.title} preview`
+                    }
+                    className={`${
+                      project.slug === "weather-forecast-accuracy-analytics" ||
+                      project.slug === "formula-1-analytics-driver-prediction"
+                        ? "h-full w-full object-fill"
+                        : "block h-auto max-h-[320px] w-full object-contain"
+                    } object-center`}
+                  />
+                </div>
               )}
+
             <div className="flex items-start justify-between gap-4">
-              <p className="font-mono text-xs text-secondary">0{index + 1}</p>
-              <p className="inline-flex items-center justify-center rounded-md border border-tint-strong bg-tint px-3 py-1.5 text-sm font-medium text-muted-foreground">{project.category}</p>
+              <p className="font-mono text-xs text-secondary">
+                0{index + 1}
+              </p>
+
+              <p className="inline-flex items-center justify-center rounded-md border border-tint-strong bg-tint px-3 py-1.5 text-sm font-medium text-muted-foreground">
+                {project.category}
+              </p>
             </div>
+
             <h3 className="mt-5 font-display text-xl font-semibold leading-snug">
               {project.title}
             </h3>
+
             <p className="mt-3 min-h-[4.5rem] text-sm leading-6 text-muted-foreground">
               {project.summary}
             </p>
+
             <div className="mt-5 flex flex-wrap gap-1.5">
               {project.technologies.slice(0, 4).map((technology) => (
                 <span
@@ -58,9 +87,17 @@ export function Projects() {
                 </span>
               ))}
             </div>
+
             <div className="mt-6">
-              <Button variant="link" asChild className="h-auto px-0 text-foreground">
-                <Link to="/projects/$slug" params={{ slug: project.slug }}>
+              <Button
+                variant="link"
+                asChild
+                className="h-auto px-0 text-foreground"
+              >
+                <Link
+                  to="/projects/$slug"
+                  params={{ slug: project.slug }}
+                >
                   View Project <ArrowUpRight aria-hidden="true" />
                 </Link>
               </Button>

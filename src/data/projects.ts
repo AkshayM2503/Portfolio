@@ -67,7 +67,7 @@ export const projects: ProjectDefinition[] = [
     dashboardEmbedUrl: "",
     dashboardImages: [
       {
-        src: "/projects/weather/Page_1.PNG",
+        src: "/projects/weather/Weather Forecast Data Pipeline Architecture.png",
         label: "Overview",
         description: "Weather Forecast Accuracy dashboard overview summarizing overall Mean Absolute Error (MAE) and Root Mean Square Error (RMSE) across 10 Indian cities, highlighting that forecast error increases with longer prediction lead times.",
         alt: "Weather Forecast Accuracy dashboard overview."
@@ -143,7 +143,7 @@ export const projects: ProjectDefinition[] = [
     dashboardEmbedUrl: "",
     dashboardImages: [
       {
-        src: "/projects/f1/media_1795358999340_00c93e7c.jpg",
+        src: "/projects/f1/media_1795358999479_3315a32b.jpg",
         label: "Overview",
         description: "Explore the main Formula 1 dashboard with season and circuit filters, key performance indicators, grid-versus-finish position analysis, driver performance and historical race trends.",
         alt: "Main Formula 1 analytics dashboard."
