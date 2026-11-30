@@ -1,3 +1,4 @@
+// Original working FraudDemo component
 import { useState } from "react";
 import { AlertTriangle, CheckCircle2, Circle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -66,10 +67,7 @@ export function FraudDemo() {
       </div>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
-        <div
-          className="grid content-start gap-4 sm:grid-cols-2"
-          onChange={() => setPresetIndex(null)}
-        >
+        <div className="grid content-start gap-4 sm:grid-cols-2" onChange={() => setPresetIndex(null)}>
           <Field label="Transaction type" htmlFor="fraud-type">
             <select
               id="fraud-type"
@@ -111,36 +109,15 @@ export function FraudDemo() {
             onChange={updateNumber}
             invalid={invalid.includes("recentCount")}
           />
-          <label className="flex items-center gap-2 self-end pb-2 text-sm">
-            <input
-              type="checkbox"
-              data-testid="fraud-new-device-checkbox"
-              className="size-4 accent-[#8B5CF6]"
-              checked={tx.newDevice}
-              onChange={(e) => setTx({ ...tx, newDevice: e.target.checked })}
-            />
-            New device
-          </label>
           {invalid.length > 0 && (
-            <p
-              role="alert"
-              data-testid="fraud-input-error"
-              className="text-sm text-destructive sm:col-span-2"
-            >
+            <p role="alert" data-testid="fraud-input-error" className="text-sm text-destructive sm:col-span-2">
               Some values are empty or out of range; the result uses the last valid value.
             </p>
           )}
         </div>
 
         <div>
-          <div
-            data-testid="fraud-result"
-            className={`flex items-center gap-3 rounded-md border px-4 py-4 ${
-              result.suspicious
-                ? "border-destructive/50 bg-destructive/10"
-                : "border-secondary/40 bg-secondary/10"
-            }`}
-          >
+          <div data-testid="fraud-result" className={`flex items-center gap-3 rounded-md border px-4 py-4 ${result.suspicious ? "border-destructive/50 bg-destructive/10" : "border-secondary/40 bg-secondary/10"}`}>
             {result.suspicious ? (
               <AlertTriangle aria-hidden="true" className="size-6 text-destructive" />
             ) : (
@@ -166,10 +143,7 @@ export function FraudDemo() {
                   className={`flex items-start gap-2 text-sm ${r.triggered ? "text-foreground" : "text-muted-foreground/70"}`}
                 >
                   {r.triggered ? (
-                    <AlertTriangle
-                      aria-hidden="true"
-                      className="mt-0.5 size-4 shrink-0 text-destructive"
-                    />
+                    <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
                   ) : (
                     <Circle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                   )}
