@@ -5,7 +5,7 @@ export const portfolio = {
   role: "M.Sc. Computer Science Student · Data Analyst · BI",
   location: "Kaiserslautern, Germany",
   email: "25akshay.m@gmail.com",
-  linkedin: "https://www.linkedin.com/in/akshay-m-009a7b257",
+  linkedin: "https://www.linkedin.com/in/akshay-murali-009a7b257/",
   github: "https://github.com/AkshayM2503",
   resume: "https://drive.google.com/file/d/1KOfVxEXaw-D3QMU53u6eEWpr9gC2Cl1T/view?usp=sharing",
   tagline:
