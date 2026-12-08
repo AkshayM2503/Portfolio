@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Download, Mail, MapPin, Sparkles } from "lucide-react";
 import { Particles } from "./Particles";
@@ -6,6 +7,9 @@ import { portfolio } from "@/data/portfolio";
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const imageSrc = "/Profile.jpg";
 
   return (
     <section
@@ -79,39 +83,47 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Visual: monogram + orbiting glass card */}
+        {/* Visual: compact Studying on top, portrait directly in inner box, compact MedConnect Patent on bottom */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative hidden aspect-square w-full max-w-md justify-self-center md:block"
+          className="relative hidden w-full max-w-md justify-self-center md:flex md:flex-col md:items-center md:gap-4"
         >
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 via-accent/20 to-secondary/30 blur-2xl" />
-          <div className="glass relative grid size-full place-items-center rounded-[2rem]">
-            <div className="relative grid size-56 place-items-center rounded-full bg-gradient-to-br from-primary to-secondary shadow-[0_0_80px_-10px_rgba(139,92,246,0.8)]">
-              <span className="font-display text-7xl font-bold text-white tracking-tight">
-                {portfolio.initials}
-              </span>
-              <motion.div
-                animate={reduce ? undefined : { rotate: 360 }}
-                transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-[-18px] rounded-full border border-dashed border-tint-strong"
-              />
-              <motion.div
-                animate={reduce ? undefined : { rotate: -360 }}
-                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-[-36px] rounded-full border border-tint-strong"
-              />
+          {/* Top box: Studying */}
+          <div className="glass relative z-10 mx-auto w-fit max-w-full rounded-2xl border border-white/15 bg-background/85 px-4 py-2.5 text-center text-foreground shadow-elegant backdrop-blur-md">
+            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+              Studying
             </div>
+            <div className="text-sm font-medium">M.Sc. Computer Science · RPTU</div>
+          </div>
 
-            <div className="glass absolute -bottom-6 -left-4 rounded-2xl px-4 py-3 text-left shadow-elegant">
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Studying</div>
-              <div className="text-sm font-medium">M.Sc. Computer Science · RPTU</div>
+          {/* Inner box: Portrait */}
+          <div className="relative flex h-[340px] w-full items-center justify-center">
+            {!imgFailed ? (
+              <img
+                src={imageSrc}
+                alt={`Portrait of ${portfolio.name}`}
+                onError={() => setImgFailed(true)}
+                className="h-full w-auto max-w-full rounded-2xl border border-white/10 object-contain shadow-elegant"
+                loading="eager"
+                decoding="async"
+              />
+            ) : (
+              <div className="grid h-full w-full place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-primary to-secondary">
+                <span className="font-display text-7xl font-bold tracking-tight text-white">
+                  {portfolio.initials}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Bottom box: Recognition / MedConnect Patent */}
+          <div className="glass relative z-10 mx-auto w-fit max-w-full rounded-2xl border border-white/15 bg-background/85 px-4 py-2.5 text-center text-foreground shadow-elegant backdrop-blur-md">
+            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+              Recognition
             </div>
-            <div className="glass absolute -right-4 -top-2 rounded-2xl px-4 py-3 text-left shadow-elegant">
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Recognition</div>
-              <div className="text-sm font-medium">MedConnect Patent</div>
-            </div>
+            <div className="text-sm font-medium">MedConnect Patent</div>
           </div>
         </motion.div>
       </div>

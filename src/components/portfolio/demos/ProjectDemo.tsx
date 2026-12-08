@@ -5,7 +5,9 @@ import { SyntheticDataDemo } from "./SyntheticDataDemo";
 import { FraudDemo } from "./FraudDemo";
 import { MedConnectDemo } from "./MedConnectDemo";
 
-const demosBySlug: Record<string, ComponentType> = {
+type ProjectDemoProps = { initialOpen?: boolean };
+
+const demosBySlug: Record<string, ComponentType<ProjectDemoProps>> = {
   "weather-forecast-accuracy-analytics": WeatherDemo,
   "formula-1-analytics-driver-prediction": F1Demo,
   "synthetic-data-generator": SyntheticDataDemo,
@@ -13,7 +15,7 @@ const demosBySlug: Record<string, ComponentType> = {
   "smart-medicine-dispensing-atm": MedConnectDemo,
 };
 
-export function ProjectDemo({ slug }: { slug: string }) {
+export function ProjectDemo({ slug, initialOpen = false }: { slug: string; initialOpen?: boolean }) {
   const Demo = demosBySlug[slug];
-  return Demo ? <Demo /> : null;
+  return Demo ? <Demo initialOpen={initialOpen} /> : null;
 }

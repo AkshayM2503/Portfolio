@@ -44,6 +44,7 @@ function DetailSection({
 
 export function ProjectDetail({ project }: { project: ProjectDefinition }) {
   const [showDemo, setShowDemo] = useState(false);
+
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <div className="mx-auto max-w-5xl px-6 pb-20 pt-8 sm:pb-28 sm:pt-12">
@@ -105,21 +106,31 @@ export function ProjectDetail({ project }: { project: ProjectDefinition }) {
         />
         <DetailSection number="05" title="Results and achievements" items={project.results} />
 
-        {project.slug !== 'synthetic-data-generator' && project.slug !== 'fraud-detection-system' && project.slug !== 'smart-medicine-dispensing-atm' && (
-        <DashboardViewer key={project.slug} project={project} />
-      )}
+        {project.slug !== "synthetic-data-generator" &&
+          project.slug !== "fraud-detection-system" &&
+          project.slug !== "smart-medicine-dispensing-atm" && (
+            <DashboardViewer key={project.slug} project={project} />
+          )}
 
-      {/* Launch Demo button */}
-      <div className="mt-8">
-        <Button variant="outline" onClick={() => setShowDemo(!showDemo)}>
-          {showDemo ? "Hide Demo" : "Launch Demo"}
-        </Button>
-      </div>
+        {/* Launch Demo button */}
+        <div className="mt-8">
+          <Button
+            data-testid="project-launch-demo-button"
+            variant="outline"
+            onClick={() => setShowDemo(!showDemo)}
+          >
+            {showDemo ? "Hide Demo" : "Launch Demo"}
+          </Button>
+        </div>
 
-      {/* Demo section – collapsed by default */}
-      {showDemo && <ProjectDemo key={`demo-${project.slug}`} slug={project.slug} />}
-
-
+        {/* Demo section – collapsed by default */}
+        {showDemo && (
+          <ProjectDemo
+            key={`demo-${project.slug}`}
+            slug={project.slug}
+            initialOpen
+          />
+        )}
 
         {project.dashboardDownload && (
           <div className="border-b border-border py-8">

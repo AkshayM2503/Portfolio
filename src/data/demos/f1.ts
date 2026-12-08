@@ -1,161 +1,104 @@
-// Fictional sample drivers and results for the Formula 1 demo. Not real race data.
-export const f1Circuits = [
-  "Circuit A (high-speed)",
-  "Circuit B (street)",
-  "Circuit C (technical)",
-] as const;
-export type F1Circuit = (typeof f1Circuits)[number];
-
-export type SampleDriver = {
-  id: string;
+/**
+ * Genuine values transcribed from the committed F1 dashboard screenshots.
+ *
+ * The original 14 CSV files, PostgreSQL tables, and SQL views are not present
+ * in this repository. We therefore retain only exact values visible in the
+ * project artifacts and keep unavailable fields null instead of fabricating
+ * drivers, teams, races, seasons, or model factors.
+ */
+export type F1DriverMetric = {
   name: string;
-  team: string;
-  recentFinishes: number[];
-  recentPoints: number[];
-  avgQualifying: number;
-  avgPositionsGained: number;
-  avgPitStopSeconds: number;
-  circuitAvgFinish: Record<F1Circuit, number>;
+  raceStarts: number | null;
+  wins: number | null;
+  podiums: number | null;
+  avgFinish: number | null;
+  podiumRate: number | null;
+  recentPoints: number | null;
+  recentWins: number | null;
+  recentAvgFinish: number | null;
 };
 
-export const sampleDrivers: SampleDriver[] = [
-  {
-    id: "d1",
-    name: "Driver Alpha",
-    team: "Sample Team Red",
-    recentFinishes: [1, 2, 1, 3, 1],
-    recentPoints: [25, 18, 25, 15, 25],
-    avgQualifying: 1.8,
-    avgPositionsGained: 0.6,
-    avgPitStopSeconds: 2.4,
-    circuitAvgFinish: {
-      "Circuit A (high-speed)": 1.5,
-      "Circuit B (street)": 3.2,
-      "Circuit C (technical)": 2.1,
-    },
-  },
-  {
-    id: "d2",
-    name: "Driver Bravo",
-    team: "Sample Team Silver",
-    recentFinishes: [3, 1, 4, 2, 5],
-    recentPoints: [15, 25, 12, 18, 10],
-    avgQualifying: 3.4,
-    avgPositionsGained: 1.4,
-    avgPitStopSeconds: 2.6,
-    circuitAvgFinish: {
-      "Circuit A (high-speed)": 3.0,
-      "Circuit B (street)": 2.4,
-      "Circuit C (technical)": 3.8,
-    },
-  },
-  {
-    id: "d3",
-    name: "Driver Charlie",
-    team: "Sample Team Orange",
-    recentFinishes: [2, 4, 2, 1, 3],
-    recentPoints: [18, 12, 18, 25, 15],
-    avgQualifying: 2.6,
-    avgPositionsGained: 0.9,
-    avgPitStopSeconds: 2.3,
-    circuitAvgFinish: {
-      "Circuit A (high-speed)": 2.8,
-      "Circuit B (street)": 4.1,
-      "Circuit C (technical)": 1.9,
-    },
-  },
-  {
-    id: "d4",
-    name: "Driver Delta",
-    team: "Sample Team Green",
-    recentFinishes: [6, 5, 7, 4, 6],
-    recentPoints: [8, 10, 6, 12, 8],
-    avgQualifying: 7.2,
-    avgPositionsGained: 2.8,
-    avgPitStopSeconds: 2.9,
-    circuitAvgFinish: {
-      "Circuit A (high-speed)": 6.4,
-      "Circuit B (street)": 5.2,
-      "Circuit C (technical)": 6.9,
-    },
-  },
-  {
-    id: "d5",
-    name: "Driver Echo",
-    team: "Sample Team Blue",
-    recentFinishes: [9, 8, 12, 7, 10],
-    recentPoints: [2, 4, 0, 6, 1],
-    avgQualifying: 10.5,
-    avgPositionsGained: 1.9,
-    avgPitStopSeconds: 3.1,
-    circuitAvgFinish: {
-      "Circuit A (high-speed)": 9.8,
-      "Circuit B (street)": 8.1,
-      "Circuit C (technical)": 10.4,
-    },
-  },
-  {
-    id: "d6",
-    name: "Driver Foxtrot",
-    team: "Sample Team White",
-    recentFinishes: [11, 14, 9, 13, 12],
-    recentPoints: [0, 0, 2, 0, 0],
-    avgQualifying: 13.1,
-    avgPositionsGained: -0.4,
-    avgPitStopSeconds: 3.4,
-    circuitAvgFinish: {
-      "Circuit A (high-speed)": 12.6,
-      "Circuit B (street)": 13.5,
-      "Circuit C (technical)": 11.8,
-    },
-  },
+export const f1Drivers: F1DriverMetric[] = [
+  { name: "Lewis Hamilton", raceStarts: 345, wins: 104, podiums: 200, avgFinish: 4.94, podiumRate: 57.97, recentPoints: 80, recentWins: 1, recentAvgFinish: 3 },
+  { name: "Michael Schumacher", raceStarts: 308, wins: 91, podiums: 155, avgFinish: 6.88, podiumRate: 50.32, recentPoints: null, recentWins: null, recentAvgFinish: null },
+  { name: "Max Verstappen", raceStarts: 198, wins: 61, podiums: 107, avgFinish: 5.75, podiumRate: 54.04, recentPoints: 88, recentWins: 2, recentAvgFinish: 2.8 },
+  { name: "Sebastian Vettel", raceStarts: 300, wins: 53, podiums: 122, avgFinish: 7.09, podiumRate: 40.67, recentPoints: null, recentWins: null, recentAvgFinish: null },
+  { name: "Alain Prost", raceStarts: 202, wins: 51, podiums: 106, avgFinish: 7.5, podiumRate: 52.48, recentPoints: null, recentWins: null, recentAvgFinish: null },
+  { name: "Ayrton Senna", raceStarts: 162, wins: 41, podiums: 80, avgFinish: 8.26, podiumRate: 49.38, recentPoints: null, recentWins: null, recentAvgFinish: null },
+  { name: "Fernando Alonso", raceStarts: 393, wins: 32, podiums: 106, avgFinish: 8.44, podiumRate: 26.97, recentPoints: null, recentWins: null, recentAvgFinish: null },
+  { name: "Nigel Mansell", raceStarts: 192, wins: 31, podiums: 59, avgFinish: 11.24, podiumRate: 30.73, recentPoints: null, recentWins: null, recentAvgFinish: null },
+  { name: "Jackie Stewart", raceStarts: 100, wins: 27, podiums: 43, avgFinish: 7.41, podiumRate: 43, recentPoints: null, recentWins: null, recentAvgFinish: null },
+  { name: "Jim Clark", raceStarts: 73, wins: 25, podiums: 32, avgFinish: 7.1, podiumRate: 43.84, recentPoints: null, recentWins: null, recentAvgFinish: null },
+  { name: "Niki Lauda", raceStarts: 174, wins: 25, podiums: 54, avgFinish: 10.91, podiumRate: 31.03, recentPoints: null, recentWins: null, recentAvgFinish: null },
 ];
 
-// Weights mirror the documented configurable ranking factors of the project.
+export const f1RecentFormDrivers = [
+  { name: "Max Verstappen", recentPoints: 88, recentWins: 2, avgFinish: 2.8, lastTwoAvgFinish: 3.5 },
+  { name: "Lewis Hamilton", recentPoints: 80, recentWins: 1, avgFinish: 3, lastTwoAvgFinish: 2 },
+  { name: "Oscar Piastri", recentPoints: 71, recentWins: 1, avgFinish: 3.8, lastTwoAvgFinish: 2.5 },
+  { name: "Lando Norris", recentPoints: 70, recentWins: 0, avgFinish: 5.8, lastTwoAvgFinish: 2.5 },
+  { name: "George Russell", recentPoints: 57, recentWins: 1, avgFinish: 7, lastTwoAvgFinish: 13.5 },
+] as const;
+
+export const f1Constructors = [
+  { name: "Ferrari", points: 10792, wins: 246, podiums: 829 },
+  { name: "Mercedes", points: 7523, wins: 127, podiums: 294 },
+  { name: "Red Bull", points: 7488, wins: 120, podiums: 277 },
+  { name: "McLaren", points: 6731, wins: 181, podiums: 498 },
+  { name: "Williams", points: 3628, wins: 114, podiums: 314 },
+] as const;
+
+export const f1Overview = {
+  totalDrivers: 859,
+  totalRaceStarts: 26539,
+  totalWins: 1117,
+  totalPodiums: 3364,
+  totalConstructors: 211,
+  totalRaces: 1125,
+  averageFinish: 12.81,
+  seasonRange: "Unavailable in the committed dashboard snapshot",
+} as const;
+
 export const predictionWeights = [
-  { key: "circuit", label: "Circuit performance", weight: 0.3 },
-  { key: "form", label: "Recent form", weight: 0.3 },
-  { key: "qualifying", label: "Qualifying", weight: 0.15 },
-  { key: "racecraft", label: "Racecraft", weight: 0.15 },
-  { key: "strategy", label: "Strategy", weight: 0.1 },
+  { key: "circuit", label: "Circuit performance", defaultWeight: 30 },
+  { key: "form", label: "Recent form", defaultWeight: 30 },
+  { key: "qualifying", label: "Qualifying performance", defaultWeight: 15 },
+  { key: "racecraft", label: "Racecraft", defaultWeight: 15 },
+  { key: "strategy", label: "Strategy", defaultWeight: 10 },
 ] as const;
 
 export type FactorKey = (typeof predictionWeights)[number]["key"];
+export type PredictionRow = {
+  name: string;
+  overallScore: number;
+  factorScores: Partial<Record<FactorKey, number>>;
+};
 
-const clamp = (value: number) => Math.max(0, Math.min(100, value));
-const positionScore = (position: number) => clamp(((20 - position) / 19) * 100);
+export const predictionRows: PredictionRow[] = [
+  { name: "Max Verstappen", overallScore: 67.48, factorScores: { circuit: 53.48, form: 85.6 } },
+  { name: "Lewis Hamilton", overallScore: 66.33, factorScores: { circuit: 59.23, form: 80.82 } },
+  { name: "Ayrton Senna", overallScore: 52.55, factorScores: { circuit: 48.26, form: 43.5 } },
+  { name: "Jean-Marc Gounon", overallScore: 50.25, factorScores: { circuit: 40.67, form: 43.5 } },
+  { name: "Jean-Denis Délétraz", overallScore: 49.45, factorScores: { circuit: 38, form: 43.5 } },
+];
 
-export function getFactorScores(
-  driver: SampleDriver,
-  circuit: F1Circuit,
-): Record<FactorKey, number> {
-  const points = driver.recentPoints.reduce((a, b) => a + b, 0);
-  return {
-    circuit: positionScore(driver.circuitAvgFinish[circuit]),
-    form: clamp((points / (25 * driver.recentPoints.length)) * 100),
-    qualifying: positionScore(driver.avgQualifying),
-    racecraft: clamp(((driver.avgPositionsGained + 3) / 6) * 100),
-    strategy: clamp(((4 - driver.avgPitStopSeconds) / 2) * 100),
-  };
+export const f1AvailableFilters = {
+  seasons: [] as string[],
+  circuits: [] as string[],
+  constructors: f1Constructors.map((constructor) => constructor.name),
+};
+
+export function normalizeWeights(rawWeights: Record<FactorKey, number>) {
+  const total = Object.values(rawWeights).reduce((sum, weight) => sum + weight, 0);
+  return predictionWeights.reduce(
+    (normalized, factor) => ({
+      ...normalized,
+      [factor.key]: total === 0 ? 0 : (rawWeights[factor.key] / total) * 100,
+    }),
+    {} as Record<FactorKey, number>,
+  );
 }
 
-export function getPredictionScore(driver: SampleDriver, circuit: F1Circuit) {
-  const scores = getFactorScores(driver, circuit);
-  return predictionWeights.reduce((sum, f) => sum + scores[f.key] * f.weight, 0);
-}
-
-export function rankDrivers(circuit: F1Circuit) {
-  return sampleDrivers
-    .map((driver) => ({ driver, score: getPredictionScore(driver, circuit) }))
-    .sort((a, b) => b.score - a.score);
-}
-
-export function getDriverStats(driver: SampleDriver) {
-  const n = driver.recentFinishes.length;
-  return {
-    wins: driver.recentFinishes.filter((p) => p === 1).length,
-    podiums: driver.recentFinishes.filter((p) => p <= 3).length,
-    points: driver.recentPoints.reduce((a, b) => a + b, 0),
-    avgFinish: +(driver.recentFinishes.reduce((a, b) => a + b, 0) / n).toFixed(1),
-  };
+export function hasCompleteFactorData(row: PredictionRow) {
+  return predictionWeights.every((factor) => row.factorScores[factor.key] !== undefined);
 }

@@ -18,12 +18,14 @@ export function DemoShell({
   title,
   intro,
   children,
+  initialOpen = false,
 }: {
   title: string;
   intro: string;
   children: ReactNode;
+  initialOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const panelId = useId();
 
   return (
