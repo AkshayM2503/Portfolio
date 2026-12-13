@@ -1,3 +1,4 @@
+
 import { Section } from "./Section";
 import { Stagger, itemVariants } from "./Reveal";
 import { motion } from "framer-motion";
@@ -16,7 +17,7 @@ export function Projects() {
           Work that <span className="text-gradient">moves the needle</span>.
         </>
       }
-      subtitle="Selected work across forecasting, motorsport analytics, synthetic data, machine learning, and health technology."
+      subtitle="Selected work across forecasting, motorsport analytics, e-commerce analytics, fraud detection, cheminformatics, and health technology."
     >
       <Stagger
         className="grid gap-x-8 md:grid-cols-2"
@@ -27,12 +28,15 @@ export function Projects() {
             key={project.slug}
             variants={itemVariants}
             whileHover={{ y: -3 }}
-            transition={{ type: "spring", stiffness: 240, damping: 22 }}
+            transition={{
+              type: "spring",
+              stiffness: 240,
+              damping: 22,
+            }}
             className="group flex min-w-0 flex-col border-t border-border py-7 sm:py-8"
           >
             {/* Preview image */}
-            {project.slug !== "smart-medicine-dispensing-atm" &&
-              project.dashboardImages &&
+            {project.dashboardImages &&
               project.dashboardImages.length > 0 && (
                 <div
                   className={`mb-4 w-full overflow-hidden rounded-lg border border-border bg-surface ${
@@ -44,13 +48,15 @@ export function Projects() {
                 >
                   <img
                     src={
-                      project.slug === "e-commerce-analytics"
+                      project.slug === "e-commerce-analytics" ||
+                      project.slug === "chemical-solubility-prediction"
                         ? project.architectureImage?.src ??
                           project.dashboardImages[0].src
                         : project.dashboardImages[0].src
                     }
                     alt={
-                      project.slug === "e-commerce-analytics"
+                      project.slug === "e-commerce-analytics" ||
+                      project.slug === "chemical-solubility-prediction"
                         ? project.architectureImage?.alt ??
                           `${project.title} architecture`
                         : project.dashboardImages[0].alt ??

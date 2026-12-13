@@ -351,35 +351,129 @@ export const projects: ProjectDefinition[] = [
 
   dashboardDownload: null
 },
+ 
   // Smart Medicine Dispensing ATM
   {
     slug: "smart-medicine-dispensing-atm",
+
     title: "Smart Medicine Dispensing ATM",
+
     category: "Patent · Award-winning Project",
-    summary: "MedConnect, an automated drug dispensing machine project recognized with a patent and Best Project Award.",
-    description: "An automated drug dispensing machine project documented as MedConnect.",
-    overview: "The available portfolio information identifies MedConnect as an automated drug dispensing machine. It is documented as a patented project and received a Best Project Award.",
-    objectives: ["Develop an automated drug dispensing machine."],
+
+    summary:
+      "MedConnect, an automated drug dispensing machine project recognized with a patent and Best Project Award.",
+
+    description:
+      "An automated drug dispensing machine project documented as MedConnect.",
+
+    overview:
+      "The available portfolio information identifies MedConnect as an automated drug dispensing machine. It is documented as a patented project and received a Best Project Award.",
+
+    objectives: [
+      "Develop an automated drug dispensing machine."
+    ],
+
     features: [],
+
     implementation: [],
-    technologies: [],
+
+    technologies: [
+        "ESP8266",
+        "QR Code",
+        "IoT",
+        "Embedded Systems"
+    ],
+
     results: [
       "Patent holder for MedConnect — An Automated Drug Dispensing Machine.",
       "Best Project Award for MedConnect, recognized for innovation and technical implementation."
     ],
+
     repositoryUrl: "",
+
     dashboardEmbedUrl: "",
+
     dashboardImages: [
-    {
-      src: "/projects/fraud-detection/Gemini_Generated_Image_8lpm58lpm58lpm58.png",
-      label: "Overview",
-      description: "Gemini-generated preview image showcasing the Synthetic Data Generator dashboard.",
-      alt: "Synthetic Data Generator dashboard preview"
-    }
-  ],
+      {
+        src: "/projects/medconnect/medconnect-hero.png",
+        label: "Project Overview",
+        description:
+          "Overview of the MedConnect automated medicine dispensing system.",
+        alt: "MedConnect Smart Medicine Dispensing ATM"
+      }
+    ],
+
     dashboardDownload: null
-  }
-];
+  },
+  // Chemical Solubility Prediction & Molecular Generation
+  {
+    slug: "chemical-solubility-prediction",
+
+    title: "Chemical Solubility Prediction & Molecular Generation",
+
+    category: "Machine Learning · Cheminformatics",
+
+    summary:
+      "Molecular solubility prediction using machine learning, graph neural networks, and GAN-based molecular generation.",
+
+    description:
+      "An end-to-end cheminformatics pipeline integrating molecular feature engineering, predictive modeling, and generative deep learning.",
+
+    overview:
+      "A molecular machine learning project using the Delaney ESOL dataset to predict aqueous solubility through traditional machine learning and graph neural networks, alongside GAN-based molecular generation.",
+
+    objectives: [
+      "Predict molecular solubility through regression and classification.",
+      "Compare traditional machine learning and graph neural network performance.",
+      "Explore molecular generation and evaluate structural validity."
+    ],
+
+    features: [
+      "Molecular feature engineering and graph representation.",
+      "Random Forest, XGBoost, and Dual-Head GNN models.",
+      "GAN-based molecular generation and connectivity analysis.",
+      "Interactive model performance explorer."
+    ],
+
+    implementation: [
+      "Processed 1,128 molecules using scaffold-based data partitioning.",
+      "Constructed molecular graphs with 28 node features and 7 edge features.",
+      "Developed and evaluated regression and classification models.",
+      "Investigated connectivity-focused GAN training and valence penalties."
+    ],
+
+    technologies: [
+      "Python",
+      "Scikit-learn",
+      "XGBoost",
+      "Graph Neural Networks",
+      "Generative Adversarial Networks",
+      "Cheminformatics",
+      "Molecular Graphs",
+      "Machine Learning"
+    ],
+
+    results: [
+      "Achieved an XGBoost regression R² of 0.9199 and RMSE of 0.5556.",
+      "Achieved XGBoost classification accuracy of 77.99%.",
+      "Achieved a Dual-Head GNN regression R² of 0.8443 and classification accuracy of 75.47%.",
+      "Achieved 96.2% initial GAN validity, with molecular connectivity identified as a limitation."
+    ],
+
+    repositoryUrl: "",
+
+    dashboardEmbedUrl: "https://molecular-solubility-prediction.streamlit.app/",
+
+    dashboardImages: [
+      {
+        src: "/projects/chemical-solubility/solubility-hero.png",
+        alt: "Chemical Solubility Prediction and Molecular Generation"
+      }
+    ],
+
+    dashboardDownload: null
+  },
+]
 
 export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
