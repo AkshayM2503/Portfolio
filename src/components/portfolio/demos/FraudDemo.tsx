@@ -1,211 +1,67 @@
-// Original working FraudDemo component
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Circle } from "lucide-react";
+import { ExternalLink, ShieldCheck, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  SUSPICIOUS_THRESHOLD,
-  evaluateTransaction,
-  samplePresets,
-  transactionTypes,
-  type SampleTransaction,
-  type TransactionType,
-} from "@/data/demos/fraud";
-import { DemoShell, SimulatedNotice } from "./DemoShell";
-import { Field, StepLabel, fieldClass } from "./controls";
+import { FRAUD_DASHBOARD_URL, fraudDataset, fraudRate, transactionTypes, samplePresets, evaluateTransaction, type SampleTransaction, type TransactionType } from "@/data/demos/fraud";
+import { DemoShell } from "./DemoShell";
+import { Field, fieldClass } from "./controls";
 
-type NumericKey = "amount" | "balanceBefore" | "hour" | "recentCount";
-const limits: Record<NumericKey, [number, number]> = {
-  amount: [0, 10_000_000],
-  balanceBefore: [0, 10_000_000],
-  hour: [0, 23],
-  recentCount: [0, 50],
-};
+const format = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const fields = [
+  ["amount", "Transaction amount"],
+  ["oldbalanceOrg", "Origin balance before"],
+  ["newbalanceOrig", "Origin balance after"],
+  ["oldbalanceDest", "Destination balance before"],
+  ["newbalanceDest", "Destination balance after"],
+] as const;
+type NumericKey = typeof fields[number][0];
+const toInputs = (tx: SampleTransaction) => Object.fromEntries(fields.map(([key]) => [key, String(tx[key])])) as Record<NumericKey, string>;
 
-export function FraudDemo() {
-  const [tx, setTx] = useState<SampleTransaction>(samplePresets[0].tx);
-  const [presetIndex, setPresetIndex] = useState<number | null>(0);
-  const [inputs, setInputs] = useState<Record<NumericKey, string>>(toInputs(samplePresets[0].tx));
-  const result = evaluateTransaction(tx);
-  const invalid = (Object.keys(inputs) as NumericKey[]).filter((k) => !isValid(k, inputs[k]));
-
-  function loadPreset(preset: SampleTransaction, index: number) {
-    setPresetIndex(index);
-    setTx(preset);
-    setInputs(toInputs(preset));
-  }
-
-  function updateNumber(key: NumericKey, value: string) {
-    setInputs((prev) => ({ ...prev, [key]: value }));
-    if (isValid(key, value)) setTx((prev) => ({ ...prev, [key]: Number(value) }));
-  }
-
+export function FraudDemo({ initialOpen = false }: { initialOpen?: boolean } = {}) {
+  const [type, setType] = useState<TransactionType>(samplePresets[0].tx.type);
+  const [inputs, setInputs] = useState(toInputs(samplePresets[0].tx));
+  const [selected, setSelected] = useState<number | null>(0);
+  const valid = fields.every(([key]) => inputs[key].trim() !== "" && Number.isFinite(Number(inputs[key])) && Number(inputs[key]) >= 0);
+  const tx = { type, ...Object.fromEntries(fields.map(([key]) => [key, Number(inputs[key])])) } as SampleTransaction;
+  const result = valid ? evaluateTransaction(tx) : null;
+  const metrics = [
+    ["Total transactions", format.format(fraudDataset.transactions)],
+    ["Fraudulent", format.format(fraudDataset.fraudulent)],
+    ["Legitimate", format.format(fraudDataset.legitimate)],
+    ["Fraud rate", `${fraudRate.toFixed(3)}%`],
+  ];
   return (
-    <DemoShell
-      title="Rule-based transaction check"
-      intro="Load a sample transaction or edit its attributes. The classification and the rules behind it update instantly."
-    >
-      <SimulatedNotice>
-        This is a <strong>simulated demonstration</strong> using simple, transparent rules and
-        sample transactions. It is not the project's Random Forest, XGBoost or SVM models and does
-        not process real financial data.
-      </SimulatedNotice>
-
-      <div className="mt-6 flex flex-wrap gap-2" aria-label="Sample transactions">
-        {samplePresets.map((p, i) => (
-          <Button
-            key={p.label}
-            size="sm"
-            variant="outline"
-            data-testid={`fraud-preset-${i}`}
-            onClick={() => loadPreset(p.tx, i)}
-            aria-pressed={presetIndex === i}
-            className={presetIndex === i ? "border-primary bg-primary/15" : undefined}
-          >
-            {p.label}
-          </Button>
-        ))}
+    <DemoShell title="Financial transaction fraud detection" intro="Explore how transaction attributes and account balances can reveal suspicious financial activity in a large-scale machine learning project." initialOpen={initialOpen}>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {metrics.map(([label, value]) => <div key={label} className="rounded-md border border-border bg-background p-4"><p className="font-display text-xl font-semibold tabular-nums sm:text-2xl">{value}</p><p className="mt-1 text-xs text-muted-foreground">{label}</p></div>)}
       </div>
-
-      <div className="mt-6 grid gap-8 lg:grid-cols-2">
-        <div className="grid content-start gap-4 sm:grid-cols-2" onChange={() => setPresetIndex(null)}>
-          <Field label="Transaction type" htmlFor="fraud-type">
-            <select
-              id="fraud-type"
-              data-testid="fraud-type-select"
-              className={fieldClass}
-              value={tx.type}
-              onChange={(e) => setTx({ ...tx, type: e.target.value as TransactionType })}
-            >
-              {transactionTypes.map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
-          </Field>
-          <NumberField
-            id="amount"
-            label="Amount (sample units)"
-            value={inputs.amount}
-            onChange={updateNumber}
-            invalid={invalid.includes("amount")}
-          />
-          <NumberField
-            id="balanceBefore"
-            label="Balance before"
-            value={inputs.balanceBefore}
-            onChange={updateNumber}
-            invalid={invalid.includes("balanceBefore")}
-          />
-          <NumberField
-            id="hour"
-            label="Hour of day (0–23)"
-            value={inputs.hour}
-            onChange={updateNumber}
-            invalid={invalid.includes("hour")}
-          />
-          <NumberField
-            id="recentCount"
-            label="Transactions in past hour"
-            value={inputs.recentCount}
-            onChange={updateNumber}
-            invalid={invalid.includes("recentCount")}
-          />
-          {invalid.length > 0 && (
-            <p role="alert" data-testid="fraud-input-error" className="text-sm text-destructive sm:col-span-2">
-              Some values are empty or out of range; the result uses the last valid value.
-            </p>
-          )}
+      <div className="mt-6">
+        <h3 className="font-display text-lg font-semibold">Transaction risk explorer</h3>
+        <p className="mt-1 text-sm text-muted-foreground">Choose a sample or edit the values to explore balance-based risk indicators.</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {samplePresets.map((preset, i) => <Button key={preset.label} size="sm" variant="outline" aria-pressed={selected === i} className={selected === i ? "border-primary bg-primary/15" : undefined} onClick={() => { setType(preset.tx.type); setInputs(toInputs(preset.tx)); setSelected(i); }}>{preset.label}</Button>)}
         </div>
-
-        <div>
-          <div data-testid="fraud-result" className={`flex items-center gap-3 rounded-md border px-4 py-4 ${result.suspicious ? "border-destructive/50 bg-destructive/10" : "border-secondary/40 bg-secondary/10"}`}>
-            {result.suspicious ? (
-              <AlertTriangle aria-hidden="true" className="size-6 text-destructive" />
-            ) : (
-              <CheckCircle2 aria-hidden="true" className="size-6 text-secondary" />
-            )}
-            <div>
-              <p className="font-display text-lg font-semibold" data-testid="fraud-result-label">
-                {result.suspicious ? "Potentially suspicious" : "Normal"}
-              </p>
-              <p className="text-xs text-muted-foreground" data-testid="fraud-risk-score">
-                Risk points: {result.score} (flagged at {SUSPICIOUS_THRESHOLD}+)
-              </p>
-            </div>
+        <div className="mt-5 grid gap-6 lg:grid-cols-2">
+          <div className="grid content-start gap-4 sm:grid-cols-2">
+            <Field label="Transaction type" htmlFor="fraud-type"><select id="fraud-type" className={fieldClass} value={type} onChange={e => { setType(e.target.value as TransactionType); setSelected(null); }}>{transactionTypes.map(t => <option key={t}>{t}</option>)}</select></Field>
+            {fields.map(([key, label]) => <Field key={key} label={label} htmlFor={`fraud-${key}`}><input id={`fraud-${key}`} type="number" min="0" step="any" className={fieldClass} value={inputs[key]} onChange={e => { setInputs(prev => ({ ...prev, [key]: e.target.value })); setSelected(null); }} /></Field>)}
           </div>
-          <div className="mt-5">
-            <StepLabel>Rules evaluated</StepLabel>
-            <ul className="space-y-2" data-testid="fraud-rules-list">
-              {result.rules.map((r) => (
-                <li
-                  key={r.id}
-                  data-testid={`fraud-rule-${r.id}`}
-                  data-triggered={r.triggered}
-                  className={`flex items-start gap-2 text-sm ${r.triggered ? "text-foreground" : "text-muted-foreground/70"}`}
-                >
-                  {r.triggered ? (
-                    <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
-                  ) : (
-                    <Circle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-                  )}
-                  <span className="flex-1">{r.label}</span>
-                  <span className="font-mono text-xs">+{r.points}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="rounded-md border border-border bg-background p-4" aria-live="polite">
+            <p className="text-xs font-medium text-muted-foreground">Illustrative risk assessment · Rule-based preview</p>
+            {!result ? <p role="alert" className="mt-3 text-sm text-destructive">Enter valid non-negative amounts and balances.</p> : !result.applicable ? <p className="mt-3 text-sm text-muted-foreground">These balance checks apply to transfers and cash-outs. Select either type to explore the indicators.</p> : <>
+              <div className={`mt-3 flex items-center gap-2 rounded-md border p-3 ${result.count ? "border-destructive/40 bg-destructive/10" : "border-secondary/40 bg-secondary/10"}`}>
+                {result.count ? <AlertTriangle className="size-5 text-destructive" aria-hidden="true" /> : <CheckCircle2 className="size-5 text-secondary" aria-hidden="true" />}
+                <div><p className="font-semibold">{result.count ? "Risk indicators detected" : "No selected indicators detected"}</p><p className="text-xs text-muted-foreground">{result.count} of {result.indicators.length} checks triggered</p></div>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><p className="text-xs text-muted-foreground">Origin discrepancy</p><p className="font-semibold tabular-nums">{format.format(result.originGap)}</p></div><div><p className="text-xs text-muted-foreground">Destination discrepancy</p><p className="font-semibold tabular-nums">{format.format(result.destinationGap)}</p></div></div>
+              <ul className="mt-4 space-y-2">{result.indicators.map(i => <li key={i.label} className="flex items-center justify-between gap-2 text-sm"><span>{i.label}</span><span className={i.active ? "text-destructive" : "text-muted-foreground"}>{i.active ? "Flagged" : "Clear"}</span></li>)}</ul>
+            </>}
           </div>
         </div>
+      </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-md border border-primary/30 bg-primary/10 p-4">
+        <div className="flex items-start gap-3"><ShieldCheck aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" /><div><h3 className="font-semibold">Explore the full ML project</h3><p className="mt-1 text-sm text-muted-foreground">Data analysis, feature engineering and model evaluation.</p></div></div>
+        <Button asChild><a href={FRAUD_DASHBOARD_URL} target="_blank" rel="noopener noreferrer">Open Live Dashboard <ExternalLink aria-hidden="true" className="size-4" /></a></Button>
       </div>
     </DemoShell>
   );
-}
-
-function NumberField({
-  id,
-  label,
-  value,
-  onChange,
-  invalid,
-}: {
-  id: NumericKey;
-  label: string;
-  value: string;
-  onChange: (k: NumericKey, v: string) => void;
-  invalid: boolean;
-}) {
-  return (
-    <Field label={label} htmlFor={`fraud-${id}`}>
-      <input
-        id={`fraud-${id}`}
-        data-testid={`fraud-${id}-input`}
-        type="number"
-        min={limits[id][0]}
-        max={limits[id][1]}
-        className={`${fieldClass} ${invalid ? "border-destructive" : ""}`}
-        aria-invalid={invalid}
-        value={value}
-        onChange={(e) => onChange(id, e.target.value)}
-      />
-    </Field>
-  );
-}
-
-function isValid(key: NumericKey, value: string) {
-  if (value.trim() === "") return false;
-  const n = Number(value);
-  const [min, max] = limits[key];
-  return (
-    Number.isFinite(n) &&
-    n >= min &&
-    n <= max &&
-    (key === "amount" || key === "balanceBefore" || Number.isInteger(n))
-  );
-}
-
-function toInputs(tx: SampleTransaction): Record<NumericKey, string> {
-  return {
-    amount: String(tx.amount),
-    balanceBefore: String(tx.balanceBefore),
-    hour: String(tx.hour),
-    recentCount: String(tx.recentCount),
-  };
 }

@@ -106,6 +106,88 @@ function buildRawEmail(params: {
   return Buffer.from(mimeMessage, "utf8").toString("base64url");
 }
 
+interface GmailApiErrorResponse {
+  status?: unknown;
+  data?: unknown;
+}
+
+interface GmailApiErrorLike {
+  message?: unknown;
+  status?: unknown;
+  response?: GmailApiErrorResponse | null;
+}
+
+interface SafeGmailErrorLog {
+  status: number | "unknown";
+  message: string;
+  responseData?: unknown;
+}
+
+const SENSITIVE_ERROR_KEYS =
+  /^(access_token|refresh_token|id_token|client_secret|client_id|authorization)$/i;
+
+function sanitizeErrorData(value: unknown, depth = 0): unknown {
+  if (depth > 5 || value === null || typeof value !== "object") {
+    return value;
+  }
+
+  if (Array.isArray(value)) {
+    return value.map((item) => sanitizeErrorData(item, depth + 1));
+  }
+
+  const sanitized: Record<string, unknown> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    sanitized[key] = SENSITIVE_ERROR_KEYS.test(key)
+      ? "[REDACTED]"
+      : sanitizeErrorData(entry, depth + 1);
+  }
+  return sanitized;
+}
+
+/**
+ * Extract safe diagnostic fields from a Gmail/Gaxios error without leaking
+ * request headers, OAuth credentials, or tokens.
+ */
+function extractGmailErrorDetails(error: unknown): SafeGmailErrorLog {
+  if (typeof error !== "object" || error === null) {
+    return {
+      status: "unknown",
+      message: typeof error === "string" ? error : "Unknown error",
+    };
+  }
+
+  const err = error as GmailApiErrorLike;
+  const response =
+    typeof err.response === "object" && err.response !== null
+      ? err.response
+      : undefined;
+
+  const status =
+    typeof err.status === "number"
+      ? err.status
+      : typeof response?.status === "number"
+        ? response.status
+        : "unknown";
+
+  const message =
+    error instanceof Error
+      ? error.message
+      : typeof err.message === "string"
+        ? err.message
+        : "Unknown error";
+
+  const logEntry: SafeGmailErrorLog = {
+    status,
+    message,
+  };
+
+  if (response && "data" in response && response.data !== undefined) {
+    logEntry.responseData = sanitizeErrorData(response.data);
+  }
+
+  return logEntry;
+}
+
 export async function handleContactRequest(request: Request): Promise<Response> {
   if (request.method !== "POST") {
     return jsonResponse(
@@ -211,14 +293,11 @@ export async function handleContactRequest(request: Request): Promise<Response> 
       },
       200,
     );
-  } catch (error) {
-    const status =
-      typeof error === "object" && error !== null && "status" in error
-        ? (error as { status?: unknown }).status
-        : undefined;
-    console.error("[contact-api] Gmail API send failed", {
-      status: typeof status === "number" ? status : "unknown",
-    });
+  } catch (error: unknown) {
+    console.error(
+      "[contact-api] Gmail API send failed",
+      extractGmailErrorDetails(error),
+    );
     return jsonResponse(
       {
         ok: false,

@@ -1,4 +1,3 @@
-
 import { Section } from "./Section";
 import { Stagger, itemVariants } from "./Reveal";
 import { motion } from "framer-motion";
@@ -44,10 +43,18 @@ export function Projects() {
                   }`}
                 >
                   <img
-                    src={project.dashboardImages[0].src}
+                    src={
+                      project.slug === "e-commerce-analytics"
+                        ? project.architectureImage?.src ??
+                          project.dashboardImages[0].src
+                        : project.dashboardImages[0].src
+                    }
                     alt={
-                      project.dashboardImages[0].alt ??
-                      `${project.title} preview`
+                      project.slug === "e-commerce-analytics"
+                        ? project.architectureImage?.alt ??
+                          `${project.title} architecture`
+                        : project.dashboardImages[0].alt ??
+                          `${project.title} preview`
                     }
                     className={`${
                       project.slug === "weather-forecast-accuracy-analytics" ||

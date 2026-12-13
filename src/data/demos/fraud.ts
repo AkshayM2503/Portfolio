@@ -1,97 +1,37 @@
-// Transparent illustrative rules for the Fraud Detection demo. Not the trained ML models.
-export const transactionTypes = ["Payment", "Transfer", "Cash-out", "Debit"] as const;
-export type TransactionType = (typeof transactionTypes)[number];
+// Dataset summary from the project data-quality audit, not live inference.
+export const FRAUD_DASHBOARD_URL = "https://akshay-fraud-detection.streamlit.app/";
+export const fraudDataset = {
+  transactions: 6_362_620,
+  fraudulent: 8_213,
+  legitimate: 6_354_407,
+  features: 11,
+} as const;
+export const transactionTypes = ["CASH_IN", "CASH_OUT", "DEBIT", "PAYMENT", "TRANSFER"] as const;
+export const fraudRate = 100 * fraudDataset.fraudulent / fraudDataset.transactions;
+export const fraudPipeline = [
+  { title: "Data validation", description: "Schema, numerical integrity and transaction balance checks." },
+  { title: "Exploratory analysis", description: "Transaction patterns, class imbalance and fraud distributions." },
+  { title: "Feature engineering", description: "Transaction attributes and balance-derived features." },
+  { title: "Model development", description: "Data splitting, preprocessing, training and evaluation." },
+  { title: "Deployment", description: "Interactive Streamlit application for exploring the project." },
+] as const;
 
-export type SampleTransaction = {
-  type: TransactionType;
-  amount: number;
-  balanceBefore: number;
-  hour: number;
-  recentCount: number;
-  newDevice: boolean;
-};
-
+export type TransactionType = typeof transactionTypes[number];
+export type SampleTransaction = { type: TransactionType; amount: number; oldbalanceOrg: number; newbalanceOrig: number; oldbalanceDest: number; newbalanceDest: number };
 export const samplePresets: { label: string; tx: SampleTransaction }[] = [
-  {
-    label: "Everyday payment",
-    tx: {
-      type: "Payment",
-      amount: 1200,
-      balanceBefore: 48000,
-      hour: 14,
-      recentCount: 1,
-      newDevice: false,
-    },
-  },
-  {
-    label: "Large night transfer",
-    tx: {
-      type: "Transfer",
-      amount: 185000,
-      balanceBefore: 190000,
-      hour: 3,
-      recentCount: 2,
-      newDevice: true,
-    },
-  },
-  {
-    label: "Rapid late-night cash-outs",
-    tx: {
-      type: "Cash-out",
-      amount: 9500,
-      balanceBefore: 60000,
-      hour: 1,
-      recentCount: 7,
-      newDevice: false,
-    },
-  },
+  { label: 'Routine transfer', tx: { type: 'TRANSFER', amount: 250, oldbalanceOrg: 5000, newbalanceOrig: 4750, oldbalanceDest: 1000, newbalanceDest: 1250 } },
+  { label: 'Account depletion', tx: { type: 'TRANSFER', amount: 90000, oldbalanceOrg: 90000, newbalanceOrig: 0, oldbalanceDest: 1000, newbalanceDest: 91000 } },
+  { label: 'Balance mismatch', tx: { type: 'CASH_OUT', amount: 12000, oldbalanceOrg: 12000, newbalanceOrig: 0, oldbalanceDest: 5000, newbalanceDest: 5000 } },
 ];
-
-export type RuleResult = { id: string; label: string; points: number; triggered: boolean };
-
-export const SUSPICIOUS_THRESHOLD = 4;
-
 export function evaluateTransaction(tx: SampleTransaction) {
-  const ratio = tx.balanceBefore > 0 ? tx.amount / tx.balanceBefore : tx.amount > 0 ? Infinity : 0;
-  const rules: RuleResult[] = [
-    {
-      id: "exceeds",
-      label: "Amount exceeds the available balance",
-      points: 3,
-      triggered: tx.amount > tx.balanceBefore,
-    },
-    {
-      id: "drain",
-      label: "Amount uses 80% or more of the balance",
-      points: 2,
-      triggered: ratio >= 0.8 && tx.amount <= tx.balanceBefore,
-    },
-    {
-      id: "large",
-      label: "Large amount (100,000 or more)",
-      points: 2,
-      triggered: tx.amount >= 100000,
-    },
-    {
-      id: "type",
-      label: "Transfer or cash-out transaction type",
-      points: 1,
-      triggered: tx.type === "Transfer" || tx.type === "Cash-out",
-    },
-    {
-      id: "night",
-      label: "Made between 00:00 and 05:59",
-      points: 1,
-      triggered: tx.hour >= 0 && tx.hour <= 5,
-    },
-    {
-      id: "velocity",
-      label: "5 or more transactions in the past hour",
-      points: 2,
-      triggered: tx.recentCount >= 5,
-    },
-    { id: "device", label: "Initiated from a new device", points: 1, triggered: tx.newDevice },
+  const applicable = tx.type === 'TRANSFER' || tx.type === 'CASH_OUT';
+  const originGap = Math.abs(tx.oldbalanceOrg - tx.amount - tx.newbalanceOrig);
+  const destinationGap = Math.abs(tx.oldbalanceDest + tx.amount - tx.newbalanceDest);
+  const indicators = [
+    { label: 'Origin balance mismatch', active: applicable && originGap > 0.01 },
+    { label: 'Destination balance mismatch', active: applicable && destinationGap > 0.01 },
+    { label: 'Origin account depleted', active: applicable && tx.oldbalanceOrg > 0 && tx.newbalanceOrig === 0 && tx.amount > 0 },
+    { label: 'Amount exceeds origin balance', active: applicable && tx.amount > tx.oldbalanceOrg },
   ];
-  const score = rules.reduce((sum, r) => sum + (r.triggered ? r.points : 0), 0);
-  return { rules, score, suspicious: score >= SUSPICIOUS_THRESHOLD };
+  return { applicable, originGap, destinationGap, indicators, count: indicators.filter(i => i.active).length };
 }

@@ -46,7 +46,8 @@ export function DashboardViewer({ project }: { project: ProjectDefinition }) {
     );
   }, [project.slug, project.dashboardImages]);
 
-  const embedUrl = isValidDashboardEmbedUrl(project.dashboardEmbedUrl)
+  const embedUrl = project.slug !== "e-commerce-analytics" &&
+    isValidDashboardEmbedUrl(project.dashboardEmbedUrl)
     ? project.dashboardEmbedUrl
     : "";
 

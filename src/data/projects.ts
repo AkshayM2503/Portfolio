@@ -1,5 +1,6 @@
 // Imports
 import f1DashboardAsset from "@/assets/F1_Analytics_Dashboard.pbix.asset.json";
+import ecommerceDashboardAsset from "@/assets/E-Commerce_Analytics.pbix.asset.json";
 import weatherDashboardAsset from "@/assets/Weather_analytics.pbix.asset.json";
 import f1Overview from "@/assets/projects/formula-1/01-overview.png.asset.json";
 import f1DriverAnalytics from "@/assets/projects/formula-1/02-driver-analytics.png.asset.json";
@@ -201,56 +202,155 @@ export const projects: ProjectDefinition[] = [
       alt: "Formula 1 analytics pipeline covering historical data processing, PostgreSQL storage, SQL analytics, driver prediction and Power BI visualisation."
     }
   },
-  // Synthetic Data Generator
-  {
-    slug: "synthetic-data-generator",
-    title: "Synthetic Data Generator",
-    category: "Data Science · Application",
-    summary: "A GPT-4-powered Streamlit application developed to reduce manual data preparation time.",
-    description: "A synthetic data generator built with GPT-4 and Streamlit during a data science internship.",
-    overview: "Developed at Altimetrik, this GPT-4-powered Streamlit synthetic data generator was created to reduce manual data preparation time. The documented outcome was a 60% reduction in manual preparation time.",
-    objectives: ["Reduce manual data preparation time with a synthetic data generator."],
-    features: ["GPT-4-powered synthetic data generation.", "Streamlit application interface."],
-    implementation: ["The documented implementation uses GPT-4 and Streamlit."],
-    technologies: ["Python", "Streamlit", "GPT-4"],
-    results: ["Reduced manual data preparation time by 60%."],
-    repositoryUrl: "",
-    dashboardEmbedUrl: "",
-    dashboardImages: [
+// E-Commerce Sales & Profitability Analytics
+{
+  slug: "e-commerce-analytics",
+  title: "E-Commerce Sales & Profitability Analytics",
+  category: "Data Analytics · Business Intelligence",
+  summary: "An end-to-end analytics solution transforming 500K+ retail transactions into actionable business insights.",
+  description: "A comprehensive e-commerce analytics project using Python, PostgreSQL, Power BI, and Streamlit to evaluate sales performance, customer behavior, and profitability.",
+  overview: "Developed an end-to-end analytics pipeline using the UCI Online Retail dataset, processing 536,641 cleaned transaction records across 38 countries. The project integrates data cleaning, relational data modeling, SQL-based analytics, and interactive dashboards to uncover revenue trends, customer purchasing patterns, geographic performance, and estimated profitability.",
+
+  objectives: [
+    "Identify sales trends, revenue drivers, and product performance.",
+    "Evaluate customer purchasing behavior and geographic market performance.",
+    "Assess estimated profitability through cost-based scenario analysis."
+  ],
+
+  features: [
+    "Interactive dashboards covering sales, products, customers, geography, and profitability.",
+    "Customer segmentation, repeat purchase analysis, and revenue tracking.",
+    "Dynamic profitability analysis with optimistic, baseline, and conservative cost scenarios."
+  ],
+
+  implementation: [
+    "Cleaned, transformed, and validated 500K+ transaction records using Python and Pandas.",
+    "Designed a PostgreSQL star schema with analytical SQL views and relational data models.",
+    "Developed Power BI dashboards using DAX and deployed a standalone Streamlit application using Parquet datasets."
+  ],
+
+  technologies: [
+    "Python",
+    "Pandas",
+    "SQL",
+    "PostgreSQL",
+    "Power BI",
+    "DAX",
+    "Streamlit",
+    "Parquet"
+  ],
+
+  results: [
+    "Analyzed 536,641 cleaned transaction records representing £10.63 million in gross merchandise sales across 38 countries.",
+    "Identified a 65.58% repeat customer rate through customer purchasing analysis.",
+    "Developed five interactive analytics dashboard pages and evaluated profitability across three cost scenarios."
+  ],
+
+  repositoryUrl: "",
+  dashboardEmbedUrl: "https://akshay-ecommerce-analytics.streamlit.app/",
+
+  dashboardImages: [
     {
-      src: "/projects/synthetic-data/Gemini_Generated_Image_7t5a8t7t5a8t7t5a.png",
-      label: "Overview",
-      description: "Gemini-generated preview image showcasing the Synthetic Data Generator dashboard.",
-      alt: "Synthetic Data Generator dashboard preview"
+      src: "/projects/e-commerce/01-executive-overview.png",
+      label: "Executive Overview",
+      description: "Explore overall business performance through key sales indicators, monthly revenue trends, product category contributions, and leading geographic markets.",
+      alt: "E-Commerce executive overview dashboard."
+    },
+    {
+      src: "/projects/e-commerce/02-product-analytics.png",
+      label: "Product Analytics",
+      description: "Analyze product-level sales performance, product category contributions, cancellation values, and detailed product metrics.",
+      alt: "E-Commerce product performance analytics dashboard."
+    },
+    {
+      src: "/projects/e-commerce/03-customer-analytics.png",
+      label: "Customer Analytics",
+      description: "Evaluate customer purchasing behavior, repeat versus one-time customers, invoice frequency, and high-value customer contributions.",
+      alt: "E-Commerce customer analytics dashboard."
+    },
+    {
+      src: "/projects/e-commerce/04-geographic-analytics.png",
+      label: "Geographic Analytics",
+      description: "Compare international market performance through country-level gross sales, average invoice values, and geographic revenue distribution.",
+      alt: "E-Commerce geographic performance dashboard."
+    },
+    {
+      src: "/projects/e-commerce/05-profitability-analysis.png",
+      label: "Profitability Analysis",
+      description: "Explore estimated gross profit, cost of goods sold, product-level margins, and alternative cost assumptions.",
+      alt: "E-Commerce profitability analysis dashboard."
     }
   ],
-    dashboardDownload: null
+
+  dashboardDownload: {
+    url: ecommerceDashboardAsset.url,
+    filename: ecommerceDashboardAsset.original_filename
   },
+
+  architectureImage: {
+    src: "/projects/e-commerce/ecommerce-hero.png",
+    label: "System Architecture",
+    alt: "End-to-end E-Commerce analytics pipeline covering data ingestion, Python preprocessing, PostgreSQL data modeling, SQL analytics, Power BI visualization, and Streamlit deployment."
+  }
+},
   // Fraud Detection System
-  {
-    slug: "fraud-detection-system",
-    title: "Fraud Detection System",
-    category: "Machine Learning · Data Pipeline",
-    summary: "A transaction-analysis pipeline using machine-learning models to detect fraud across more than 6 million transactions.",
-    description: "A reusable data and model-evaluation workflow applying Random Forest, XGBoost, and SVM to financial transactions.",
-    overview: "The project built a Pandas and SQL pipeline for more than 6 million financial transactions. Random Forest, XGBoost, and SVM models were optimized with reusable preprocessing, feature engineering, and evaluation workflows.",
-    objectives: ["Analyze more than 6 million financial transactions for fraud detection.", "Evaluate machine-learning models using reusable preprocessing and feature-engineering workflows."],
-    features: ["Pandas and SQL transaction-analysis pipeline.", "Random Forest, XGBoost, and SVM model optimization.", "Reusable preprocessing, feature engineering, and model evaluation workflows."],
-    implementation: ["Pandas and SQL support the transaction pipeline.", "Random Forest, XGBoost, and SVM models were optimized and evaluated using reusable workflows."],
-    technologies: ["Python", "Pandas", "SQL", "Random Forest", "XGBoost", "SVM"],
-    results: ["Analyzed more than 6 million transactions.", "Achieved 92% fraud-model recall."],
-    repositoryUrl: "",
-    dashboardEmbedUrl: "",
-    dashboardImages: [
+{
+  slug: "fraud-detection-system",
+  title: "Fraud Detection System",
+  category: "Machine Learning · Financial Analytics",
+  summary: "An end-to-end machine learning system for detecting fraudulent activity across 6.36 million financial transactions.",
+  description: "A scalable fraud detection pipeline integrating data validation, feature engineering, model evaluation, and interactive financial analytics.",
+  overview: "The project implements an end-to-end machine learning pipeline to detect fraudulent financial transactions. It combines large-scale data processing, exploratory analysis, feature engineering, chronological data splitting, and comparative model evaluation, supported by an interactive Streamlit dashboard.",
+
+  objectives: [
+    "Identify fraudulent patterns across 6.36 million financial transactions.",
+    "Address severe class imbalance through preprocessing and model development.",
+    "Evaluate machine learning models using fraud-sensitive performance metrics."
+  ],
+
+  features: [
+    "Automated data validation and exploratory transaction analysis.",
+    "Transaction-level feature engineering and comparative model evaluation.",
+    "Interactive Streamlit dashboard for fraud analytics and risk assessment."
+  ],
+
+  implementation: [
+    "Built a modular Python pipeline with reusable preprocessing and chronological data splitting.",
+    "Engineered features using transaction amounts, account balances, and balance discrepancies.",
+    "Evaluated machine learning models using precision, recall, F1-score, ROC-AUC, and average precision."
+  ],
+
+  technologies: [
+    "Python",
+    "Pandas",
+    "NumPy",
+    "Scikit-learn",
+    "XGBoost",
+    "Matplotlib",
+    "Seaborn",
+    "Streamlit"
+  ],
+
+  results: [
+    "Processed 6.36 million transactions, including 8,213 fraudulent cases (0.129%).",
+    "Achieved a validation ROC-AUC of 0.9460 and average precision of 0.3731 using XGBoost.",
+    "Deployed an interactive fraud detection and analytics application using Streamlit."
+  ],
+
+  repositoryUrl: "",
+  dashboardEmbedUrl: "",
+
+  dashboardImages: [
     {
-      src: "/projects/fraud-detection/Gemini_Generated_Image_8lpm58lpm58lpm58.png",
+      src: "/projects/fraud-detection/fraud-hero-1424x800-32bit.png",
       label: "Overview",
-      description: "Gemini-generated preview image showcasing the Synthetic Data Generator dashboard.",
-      alt: "Synthetic Data Generator dashboard preview"
+      description: "Conceptual preview of the Fraud Detection System.",
+      alt: "Fraud Detection System dashboard preview"
     }
   ],
-    dashboardDownload: null
-  },
+
+  dashboardDownload: null
+},
   // Smart Medicine Dispensing ATM
   {
     slug: "smart-medicine-dispensing-atm",

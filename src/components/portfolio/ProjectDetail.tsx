@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { DashboardViewer } from "@/components/portfolio/DashboardViewer";
 import { ProjectDemo } from "@/components/portfolio/demos/ProjectDemo";
-import { isValidGitHubRepositoryUrl, type ProjectDefinition } from "@/data/projects";
+import { isValidDashboardEmbedUrl, isValidGitHubRepositoryUrl, type ProjectDefinition } from "@/data/projects";
 
 function DetailSection({
   number,
@@ -44,6 +44,8 @@ function DetailSection({
 
 export function ProjectDetail({ project }: { project: ProjectDefinition }) {
   const [showDemo, setShowDemo] = useState(false);
+  const hasLiveDashboard = project.slug === "e-commerce-analytics" &&
+    isValidDashboardEmbedUrl(project.dashboardEmbedUrl);
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -132,16 +134,25 @@ export function ProjectDetail({ project }: { project: ProjectDefinition }) {
           />
         )}
 
-        {project.dashboardDownload && (
-          <div className="border-b border-border py-8">
-            <Button asChild>
-              <a
-                href={project.dashboardDownload.url}
-                download={project.dashboardDownload.filename}
-              >
-                <Download aria-hidden="true" /> Download Power BI Dashboard
-              </a>
-            </Button>
+        {(project.dashboardDownload || hasLiveDashboard) && (
+          <div className="flex flex-wrap items-center gap-3 border-b border-border py-8">
+            {project.dashboardDownload && (
+              <Button asChild>
+                <a
+                  href={project.dashboardDownload.url}
+                  download={project.dashboardDownload.filename}
+                >
+                  <Download aria-hidden="true" /> Download Power BI Dashboard
+                </a>
+              </Button>
+            )}
+            {hasLiveDashboard && (
+              <Button variant="outline" asChild>
+                <a href={project.dashboardEmbedUrl} target="_blank" rel="noopener noreferrer">
+                  <ArrowUpRight aria-hidden="true" /> Open Live Dashboard
+                </a>
+              </Button>
+            )}
           </div>
         )}
 
